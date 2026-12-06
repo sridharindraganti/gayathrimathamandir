@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gayathri Temple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f2;
+    --surface: #ffffff;
+    --hero-bg: #1d1510;
+    --maroon: #6e1624;
+    --maroon-soft: #f6e8ea;
+    --ink: #221c19;
+    --muted: #6e655f;
+    --border: #eadfd7;
+    --divider: #e4cfd2;
+    --shadow: 0 2px 10px rgba(34, 28, 25, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html, body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px clamp(16px, 4vw, 32px) 32px;
+  }
+
+  /* Top Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0 18px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--maroon);
+    color: #fff8f2;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .brand-name {
+    font-family: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
+    font-size: clamp(20px, 2.3vw, 25px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .topbar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hours-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f3ede6;
+    border: 1px solid #e6ddd3;
+    color: #5c534c;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .hours-pill svg {
+    width: 13px;
+    height: 13px;
+    color: var(--maroon);
+    flex: none;
+  }
+
+  /* Compact Googly Eye Language Pill */
+  .eye-btn {
+    --pill-bg: #0f382b;
+    --pill-fg: #ebd286;
+    --pill-border: #c89b4b;
+    --eye-bg: #f8f6f0;
+    --pupil-bg: #120d0a;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 7px 4px 12px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    border: 1.5px solid var(--pill-border);
+    box-shadow: 0 4px 12px rgba(24, 18, 14, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    font-family: "Noto Sans Telugu", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .eye-btn[data-theme="0"] { --pill-bg: #0f382b; --pill-fg: #ebd286; --pill-border: #c89b4b; --eye-bg: #f9f6ee; --pupil-bg: #140e0a; }
+  .eye-btn[data-theme="1"] { --pill-bg: #181412; --pill-fg: #ffffff; --pill-border: rgba(255, 255, 255, 0.28); --eye-bg: #ffffff; --pupil-bg: #090807; }
+  .eye-btn[data-theme="2"] { --pill-bg: #581520; --pill-fg: #ffe5b4; --pill-border: #d4933a; --eye-bg: #fff8ec; --pupil-bg: #1c0708; }
+  .eye-btn[data-theme="3"] { --pill-bg: #f4efe6; --pill-fg: #1a1510; --pill-border: #b5863d; --eye-bg: #ffffff; --pupil-bg: #140f0b; }
+
+  .eye-btn:hover { filter: brightness(1.08); }
+  .eye-btn:active { transform: scale(0.96); }
+  .eye-btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+  .eye-label { white-space: nowrap; }
+
+  .eyes {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+
+  .eye {
+    --px: 0px;
+    --py: 0px;
+    --blink: 1;
+    position: relative;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--eye-bg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    transform: scaleY(var(--blink));
+    transform-origin: 50% 50%;
+    transition: transform 0.09s ease-in-out, background-color 0.25s ease;
+  }
+
+  .pupil {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--pupil-bg);
+    transform: translate(var(--px), var(--py));
+    transition: background-color 0.25s ease;
+  }
+
+  .pupil::after {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: 20%;
+    width: 32%;
+    height: 32%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  .palette-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pill-fg);
+    opacity: 0.7;
+    flex: none;
+  }
+
+  /* Hero Banner with Courtyard Background */
+  .hero {
+    position: relative;
+    min-height: clamp(260px, 36dvh, 340px);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--hero-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 36px 24px;
+    box-shadow: 0 10px 28px rgba(24, 18, 14, 0.1);
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 78% 72% at 50% 52%,
+      rgba(16, 12, 9, 0.56) 0%,
+      rgba(16, 12, 9, 0.34) 65%,
+      rgba(16, 12, 9, 0.48) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+  }
+
+  .hero h1 {
+    font-family: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
+    font-size: clamp(30px, 4.4vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  .hero p {
+    font-size: clamp(13.5px, 1.5vw, 15px);
+    line-height: 1.55;
+    color: rgba(255, 252, 247, 0.94);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Quick Action Strip */
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 34px;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 10px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .action-btn:hover {
+    border-color: #d6b8bd;
+    background: #fffdfb;
+    transform: translateY(-1px);
+  }
+
+  .action-btn.active {
+    border-color: var(--maroon);
+    background: #fff7f8;
+    color: var(--maroon);
+  }
+
+  .action-btn svg {
+    width: 14px;
+    height: 14px;
+    color: var(--maroon);
+    flex: none;
+  }
+
+  /* Timings Section */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    font-family: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .session-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .session-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f2e8e1;
+  }
+
+  .session-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--maroon-soft);
+    color: var(--maroon);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .session-title {
+    font-family: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .session-range {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .schedule-list {
+    list-style: none;
+  }
+
+  .schedule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: #362e29;
+  }
+
+  .schedule-time {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--maroon);
+    white-space: nowrap;
+  }
+
+  /* Info Drawer when a quick-action button is clicked */
+  .info-drawer {
+    display: none;
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .info-drawer.open {
+    display: block;
+  }
+
+  .info-drawer h3 {
+    font-family: "Cormorant Garamond", "Noto Sans Telugu", Georgia, serif;
+    font-size: 20px;
+    color: var(--maroon);
+    margin-bottom: 6px;
+  }
+
+  .info-drawer p {
+    font-size: 13px;
+    color: #4a423d;
+    line-height: 1.55;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 38px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: #7c736c;
+  }
+
+  @media (max-width: 900px) {
+    .actions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sessions-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .topbar-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eye, .action-btn, .eye-btn {
+      animation: none !important;
+      transition: none !important;
+    }
+    .eye {
+      --blink: 1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="gayathri-temple.html">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"/>
+            <path d="M6 20v-6l2-2v-3l2-2h4l2 2v3l2 2v6"/>
+            <path d="M12 4v3"/>
+            <path d="M10 20v-4a2 2 0 0 1 4 0v4"/>
+          </svg>
+        </span>
+        <span class="brand-name" id="brandName">Gayathri Temple</span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="hours-pill" aria-label="Temple daily hours">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span id="hoursText">Open Daily · 6:30 AM – 8:30 PM</span>
+        </div>
+
+        <button class="eye-btn" id="eyeBtn" type="button" data-theme="0" aria-label="Switch language to Telugu (Shift+click or long-press to cycle colourway)">
+          <span class="eye-label" id="langLabel">తెలుగు</span>
+          <span class="eyes" aria-hidden="true">
+            <span class="eye" id="eyeLeft"><span class="pupil"></span></span>
+            <span class="eye" id="eyeRight"><span class="pupil"></span></span>
+          </span>
+          <span class="palette-dot" id="paletteDot" title="Cycle colourway" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Welcome banner">
+      <img class="hero-bg-img" src="background-image.jpeg" alt="Sunlit stone courtyard of Gayathri Temple with brass oil lamps and marigold garlands" onerror="this.style.display='none'">
+      <div class="hero-content">
+        <h1 id="heroTitle">Welcome to Gayathri Temple</h1>
+        <p id="heroSubtitle">A peaceful sanctuary for daily darshan, Vedic mantras, and community worship.</p>
+      </div>
+    </section>
+
+    <nav class="actions" aria-label="Temple sections">
+      <button class="action-btn" type="button" data-topic="mantras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/>
+          <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>
+        </svg>
+        <span id="btnMantras">Mantras</span>
+      </button>
+
+      <button class="action-btn" type="button" data-topic="events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span id="btnEvents">Events</span>
+      </button>
+
+      <button class="action-btn" type="button" data-topic="committee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span id="btnCommittee">Committee</span>
+      </button>
+
+      <button class="action-btn" type="button" data-topic="booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M16 3v4M8 3v4M3 11h18"/>
+          <path d="m9 16 2 2 4-4"/>
+        </svg>
+        <span id="btnBooking">Booking</span>
+      </button>
+
+      <button class="action-btn" type="button" data-topic="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.59 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.27 1.55.47 2.36.59A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span id="btnContact">Contact</span>
+      </button>
+
+      <button class="action-btn" type="button" data-topic="donate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span id="btnDonate">Donate</span>
+      </button>
+    </nav>
+
+    <section aria-labelledby="timings-heading">
+      <div class="section-head">
+        <h2 id="timings-heading">Daily Darshan &amp; Aarti Timings</h2>
+        <span class="section-note" id="sectionNote">All devotees are welcome; please arrive 10 minutes before Aarti.</span>
+      </div>
+
+      <div class="sessions-grid">
+        <article class="session-card">
+          <div class="session-top">
+            <div class="session-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="session-title" id="morningTitle">Morning Session</h3>
+              <div class="session-range" id="morningRange">6:30 AM – 12:00 PM</div>
+            </div>
+          </div>
+
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <span id="mItem1">Suprabhatam &amp; Temple Opening</span>
+              <span class="schedule-time" id="mTime1">6:30 AM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="mItem2">Gayathri Abhishekam</span>
+              <span class="schedule-time" id="mTime2">7:30 AM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="mItem3">Morning Maha Aarti</span>
+              <span class="schedule-time" id="mTime3">9:00 AM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="mItem4">Madhyahna Archana &amp; Closing</span>
+              <span class="schedule-time" id="mTime4">11:45 AM</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="session-card">
+          <div class="session-top">
+            <div class="session-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="session-title" id="eveningTitle">Evening Session</h3>
+              <div class="session-range" id="eveningRange">5:00 PM – 8:30 PM</div>
+            </div>
+          </div>
+
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <span id="eItem1">Evening Darshan Opening</span>
+              <span class="schedule-time" id="eTime1">5:00 PM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="eItem2">Lalitha Sahasranamam Chanting</span>
+              <span class="schedule-time" id="eTime2">6:15 PM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="eItem3">Sandhya Maha Aarti</span>
+              <span class="schedule-time" id="eTime3">7:30 PM</span>
+            </li>
+            <li class="schedule-item">
+              <span id="eItem4">Ekanta Seva &amp; Sanctuary Closing</span>
+              <span class="schedule-time" id="eTime4">8:30 PM</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="info-drawer" id="infoDrawer" role="region" aria-live="polite">
+        <h3 id="drawerTitle"></h3>
+        <p id="drawerBody"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="footerLeft">Gayathri Temple · Daily Sanctuary &amp; Community Worship</span>
+      <span id="footerRight">Morning 6:30 AM – 12:00 PM · Evening 5:00 PM – 8:30 PM</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const I18N = {
+        en: {
+          nextLangLabel: 'తెలుగు',
+          toggleAria: 'Switch language to Telugu (Shift+click or long-press to cycle colourway)',
+          brandName: 'Gayathri Temple',
+          hoursText: 'Open Daily · 6:30 AM – 8:30 PM',
+          heroTitle: 'Welcome to Gayathri Temple',
+          heroSubtitle: 'A peaceful sanctuary for daily darshan, Vedic mantras, and community worship.',
+          btnMantras: 'Mantras',
+          btnEvents: 'Events',
+          btnCommittee: 'Committee',
+          btnBooking: 'Booking',
+          btnContact: 'Contact',
+          btnDonate: 'Donate',
+          timingsHeading: 'Daily Darshan & Aarti Timings',
+          sectionNote: 'All devotees are welcome; please arrive 10 minutes before Aarti.',
+          morningTitle: 'Morning Session',
+          morningRange: '6:30 AM – 12:00 PM',
+          mItem1: 'Suprabhatam & Temple Opening',
+          mTime1: '6:30 AM',
+          mItem2: 'Gayathri Abhishekam',
+          mTime2: '7:30 AM',
+          mItem3: 'Morning Maha Aarti',
+          mTime3: '9:00 AM',
+          mItem4: 'Madhyahna Archana & Closing',
+          mTime4: '11:45 AM',
+          eveningTitle: 'Evening Session',
+          eveningRange: '5:00 PM – 8:30 PM',
+          eItem1: 'Evening Darshan Opening',
+          eTime1: '5:00 PM',
+          eItem2: 'Lalitha Sahasranamam Chanting',
+          eTime2: '6:15 PM',
+          eItem3: 'Sandhya Maha Aarti',
+          eTime3: '7:30 PM',
+          eItem4: 'Ekanta Seva & Sanctuary Closing',
+          eTime4: '8:30 PM',
+          footerLeft: 'Gayathri Temple · Daily Sanctuary & Community Worship',
+          footerRight: 'Morning 6:30 AM – 12:00 PM · Evening 5:00 PM – 8:30 PM',
+          details: {
+            mantras: {
+              title: 'Daily Mantras & Parayanam',
+              body: 'Gayathri Mantra recitation, Vedic suktams, and evening Lalitha Sahasranamam chanting are held daily in the main hall.'
+            },
+            events: {
+              title: 'Upcoming Temple Events',
+              body: 'Special pujas, homams, and festival gatherings are announced at the sanctum notice board and during evening Aarti.'
+            },
+            committee: {
+              title: 'Temple Trust & Committee',
+              body: 'Coordinated by temple trustees and volunteers dedicated to daily worship, annadanam, and maintenance.'
+            },
+            booking: {
+              title: 'Archana & Seva Booking',
+              body: 'Devotees may register for Abhishekam, Archana, and special sevas at the temple counter prior to the session.'
+            },
+            contact: {
+              title: 'Temple Office & Directions',
+              body: 'Visit the sanctum office during morning or evening darshan hours for assistance with sevas and community programs.'
+            },
+            donate: {
+              title: 'Anna Seva & Temple Offerings',
+              body: 'Contributions support daily lamp oil, floral offerings, Vedic chanting, and community meals.'
+            }
+          }
+        },
+        te: {
+          nextLangLabel: 'English',
+          toggleAria: 'భాషను ఆంగ్లంలోకి మార్చండి (రంగు మార్చడానికి దీర్ఘంగా నొక్కండి)',
+          brandName: 'గాయత్రీ దేవాలయం',
+          hoursText: 'ప్రతిరోజూ తెరిచి ఉంటుంది · ఉదయం 6:30 – రాత్రి 8:30',
+          heroTitle: 'గాయత్రీ దేవాలయానికి స్వాగతం',
+          heroSubtitle: 'నిత్య దర్శనం, వేద మంత్రాలు మరియు ఆధ్యాత్మిక సేవలకు ప్రశాంత క్షేత్రం.',
+          btnMantras: 'మంత్రాలు',
+          btnEvents: 'కార్యక్రమాలు',
+          btnCommittee: 'కమిటీ',
+          btnBooking: 'బుకింగ్',
+          btnContact: 'సంప్రదించండి',
+          btnDonate: 'దానం',
+          timingsHeading: 'నిత్య దర్శన & హారతి సమయాలు',
+          sectionNote: 'భక్తులందరికీ స్వాగతం; హారతికి 10 నిమిషాల ముందే చేరుకోగలరు.',
+          morningTitle: 'ఉదయ విభాగం',
+          morningRange: 'ఉదయం 6:30 – మధ్యాహ్నం 12:00',
+          mItem1: 'సుప్రభాతం & ఆలయ ప్రారంభం',
+          mTime1: 'ఉదయం 6:30',
+          mItem2: 'గాయత్రీ అభిషేకం',
+          mTime2: 'ఉదయం 7:30',
+          mItem3: 'ఉదయ మహా హారతి',
+          mTime3: 'ఉదయం 9:00',
+          mItem4: 'మధ్యాహ్న అర్చన & విరామం',
+          mTime4: 'ఉదయం 11:45',
+          eveningTitle: 'సాయంత్ర విభాగం',
+          eveningRange: 'సాయంత్రం 5:00 – రాత్రి 8:30',
+          eItem1: 'సాయంత్రం దర్శన ప్రారంభం',
+          eTime1: 'సా. 5:00',
+          eItem2: 'లలితా సహస్రనామ పారాయణం',
+          eTime2: 'సా. 6:15',
+          eItem3: 'సంధ్యా మహా హారతి',
+          eTime3: 'రాత్రి 7:30',
+          eItem4: 'ఏకాంత సేవ & ఆలయ ముగింపు',
+          eTime4: 'రాత్రి 8:30',
+          footerLeft: 'గాయత్రీ దేవాలయం · నిత్య ఆరాధన & సేవా కార్యక్రమములు',
+          footerRight: 'ఉదయం 6:30 – 12:00 · సాయంత్రం 5:00 – రాత్రి 8:30',
+          details: {
+            mantras: {
+              title: 'నిత్య మంత్రాలు & పారాయణం',
+              body: 'ప్రతిరోజూ ప్రధాన మండపంలో గాయత్రీ మంత్ర జపం, వేద సూక్తాలు మరియు సాయంత్రం లలితా సహస్రనామ పారాయణం జరుగుతాయి.'
+            },
+            events: {
+              title: 'ఆలయ ప్రత్యేక కార్యక్రమాలు',
+              body: 'ప్రత్యేక పూజలు, హోమాలు మరియు ఉత్సవ వివరాలను ఆలయ నోటీసు బోర్డు మరియు సంధ్యా హారతి సమయంలో తెలియజేస్తారు.'
+            },
+            committee: {
+              title: 'ఆలయ ట్రస్ట్ & కమిటీ',
+              body: 'నిత్య పూజలు, అన్నదానం మరియు ఆలయ నిర్వహణ కోసం ధర్మకర్తలు మరియు స్వచ్ఛంద సేవకులు కలిసి సేవలందిస్తున్నారు.'
+            },
+            booking: {
+              title: 'అర్చన & సేవా బుకింగ్',
+              body: 'అభిషేకం, అర్చన మరియు ప్రత్యేక సేవల కోసం సంబంధిత సమయానికి ముందే ఆలయ కౌంటర్‌లో నమోదు చేసుకోవచ్చు.'
+            },
+            contact: {
+              title: 'ఆలయ కార్యాలయం & వివరాలు',
+              body: 'సేవలు మరియు సామూహిక కార్యక్రమాల వివరాల కోసం దర్శన వేళల్లో ఆలయ కార్యాలయాన్ని సంప్రదించండి.'
+            },
+            donate: {
+              title: 'అన్నదాన సేవ & ఆలయ కానుకలు',
+              body: 'మీ విరాళాలు నిత్య దీపారాధన తైలం, పుష్ప సేవలు, వేద పారాయణం మరియు అన్నదాన కార్యక్రమాలకు వినియోగిస్తారు.'
+            }
+          }
+        }
+      };
+
+      const $ = id => document.getElementById(id);
+      const eyeBtn = $('eyeBtn');
+      const langLabel = $('langLabel');
+      const paletteDot = $('paletteDot');
+      const eyeLeft = $('eyeLeft');
+      const eyeRight = $('eyeRight');
+      const drawer = $('infoDrawer');
+      const drawerTitle = $('drawerTitle');
+      const drawerBody = $('drawerBody');
+
+      let currentLang = 'en';
+      let activeTopic = null;
+
+      /* Googly Eyes: Pointer Tracking + Irregular Blinking + 4 Colourways */
+      const TOTAL_THEMES = 4;
+      let themeIndex = 0;
+
+      function cycleTheme() {
+        themeIndex = (themeIndex + 1) % TOTAL_THEMES;
+        eyeBtn.dataset.theme = String(themeIndex);
+      }
+
+      paletteDot.addEventListener('click', e => {
+        e.stopPropagation();
+        cycleTheme();
+      });
+
+      let pressTimer = null, longPressed = false;
+      eyeBtn.addEventListener('pointerdown', e => {
+        if (e.target === paletteDot) return;
+        longPressed = false;
+        pressTimer = setTimeout(() => {
+          longPressed = true;
+          cycleTheme();
+        }, 480);
+      });
+
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        eyeBtn.addEventListener(ev, () => {
+          if (pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+        });
+      });
+
+      function updateEyes(clientX, clientY) {
+        [eyeLeft, eyeRight].forEach(eye => {
+          const r = eye.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const dx = clientX - cx;
+          const dy = clientY - cy;
+          const maxOffset = Math.max(2.5, r.width * 0.24);
+          const angle = Math.atan2(dy, dx);
+          const dist = Math.min(maxOffset, Math.hypot(dx, dy) * 0.045);
+          eye.style.setProperty('--px', (Math.cos(angle) * dist).toFixed(1) + 'px');
+          eye.style.setProperty('--py', (Math.sin(angle) * dist).toFixed(1) + 'px');
+        });
+      }
+
+      addEventListener('pointermove', e => updateEyes(e.clientX, e.clientY), { passive: true });
+      addEventListener('pointerdown', e => updateEyes(e.clientX, e.clientY), { passive: true });
+
+      function blinkEye(eye, doubleBlink = false) {
+        eye.style.setProperty('--blink', '0.06');
+        setTimeout(() => {
+          eye.style.setProperty('--blink', '1');
+          if (doubleBlink) {
+            setTimeout(() => {
+              eye.style.setProperty('--blink', '0.06');
+              setTimeout(() => eye.style.setProperty('--blink', '1'), 110);
+            }, 150);
+          }
+        }, 110);
+      }
+
+      function scheduleBlink(eye) {
+        const delay = 1400 + Math.random() * 4400;
+        setTimeout(() => {
+          blinkEye(eye, Math.random() < 0.22);
+          scheduleBlink(eye);
+        }, delay);
+      }
+      scheduleBlink(eyeLeft);
+      setTimeout(() => scheduleBlink(eyeRight), 650);
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const pack = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = pack.brandName;
+        langLabel.textContent = pack.nextLangLabel;
+        eyeBtn.setAttribute('aria-label', pack.toggleAria);
+
+        [
+          'brandName', 'hoursText', 'heroTitle', 'heroSubtitle',
+          'btnMantras', 'btnEvents', 'btnCommittee', 'btnBooking', 'btnContact', 'btnDonate',
+          'timingsHeading', 'sectionNote',
+          'morningTitle', 'morningRange',
+          'mItem1', 'mTime1', 'mItem2', 'mTime2', 'mItem3', 'mTime3', 'mItem4', 'mTime4',
+          'eveningTitle', 'eveningRange',
+          'eItem1', 'eTime1', 'eItem2', 'eTime2', 'eItem3', 'eTime3', 'eItem4', 'eTime4',
+          'footerLeft', 'footerRight'
+        ].forEach(id => {
+          const el = $(id);
+          if (el && pack[id]) el.textContent = pack[id];
+        });
+
+        if (activeTopic && pack.details[activeTopic]) {
+          drawerTitle.textContent = pack.details[activeTopic].title;
+          drawerBody.textContent = pack.details[activeTopic].body;
+        }
+      }
+
+      eyeBtn.addEventListener('click', e => {
+        if (e.target === paletteDot) return;
+        if (longPressed) {
+          longPressed = false;
+          return;
+        }
+        if (e.shiftKey) {
+          cycleTheme();
+          return;
+        }
+        applyLanguage(currentLang === 'en' ? 'te' : 'en');
+      });
+
+      const buttons = document.querySelectorAll('.action-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const topic = btn.dataset.topic;
+          if (activeTopic === topic) {
+            activeTopic = null;
+            btn.classList.remove('active');
+            drawer.classList.remove('open');
+            return;
+          }
+          activeTopic = topic;
+          buttons.forEach(b => b.classList.toggle('active', b === btn));
+          const info = I18N[currentLang].details[topic];
+          drawerTitle.textContent = info.title;
+          drawerBody.textContent = info.body;
+          drawer.classList.add('open');
+        });
+      });
+
+      applyLanguage('en');
+    })();
+  </script>
+</body>
+</html>
